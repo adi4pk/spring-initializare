@@ -1,1 +1,11 @@
-spring.application.name=cafenea-spring
+spring:
+  application:
+    name: "Adrian"
+
+
+
+cafenea:
+  moneda: "lei"
+  tva: 0.21
+
+

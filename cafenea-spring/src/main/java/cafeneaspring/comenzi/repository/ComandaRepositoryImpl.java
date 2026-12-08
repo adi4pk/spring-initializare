@@ -1,10 +1,12 @@
 package cafeneaspring.comenzi.repository;
 
 import cafeneaspring.comenzi.model.Comanda;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class ComandaRepositoryImpl implements ComandaRepository {
 
     private final List<Comanda> comenzi = new ArrayList<>();

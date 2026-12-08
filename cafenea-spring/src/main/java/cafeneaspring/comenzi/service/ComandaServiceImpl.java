@@ -2,26 +2,25 @@ package cafeneaspring.comenzi.service;
 
 import cafeneaspring.comenzi.model.Comanda;
 import cafeneaspring.comenzi.repository.ComandaRepository;
-import cafeneaspring.comenzi.repository.ComandaRepositorySingleton;
 import cafeneaspring.produse.model.Produs;
 import cafeneaspring.produse.service.ProdusService;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 
 import java.util.List;
 import java.util.Optional;
 
-@Component
+@Service
 public class ComandaServiceImpl implements ComandaService {
 
     private final ComandaRepository comandaRepository;
     private final ProdusService produsService;
     private final CalculatorPret calculatorPret;
 
-    public ComandaServiceImpl(ProdusService produsService) {
-        comandaRepository = ComandaRepositorySingleton.getINSTANCE();
+    public ComandaServiceImpl(ProdusService produsService, ComandaRepository comandaRepository) {
         calculatorPret = new CalculatorPret(0.21);
         this.produsService=produsService;
+        this.comandaRepository=comandaRepository;
     }
 
     @Override
