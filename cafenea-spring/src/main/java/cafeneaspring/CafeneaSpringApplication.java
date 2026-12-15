@@ -28,38 +28,41 @@ public class CafeneaSpringApplication implements CommandLineRunner {
         this.context=context;
     }
 
-
+//ApplicationContext mereu instantiat in SpringApplication constructor
 
     @Override
     public void run(String... args) throws Exception {
 
-        System.out.println("==============");
-        System.out.println(context.getEnvironment().getProperty("spring.application.name"));
-        System.out.println(context.getId());
-        System.out.println(Arrays.toString(context.getBeanNamesForAnnotation(Repository.class)));
-        System.out.println(context.getBeanNamesForAnnotation(Service.class));       //[Ljava.lang.String;@65xxxx - adresa array-ului de Stringuri
-
-        String output = "[Servicii] ";
-
-        for (String bean : context.getBeanNamesForAnnotation(Service.class)){
-            output+= bean + " ";
-        }
-
-        System.out.println(output);
-
-//        String[] beans = context.getBeanDefinitionNames();        //printeaza toate binurile
-//
-
-        String date = "[Date] ";
-        for (String bean: context.getBeanNamesForAnnotation(Repository.class)){
-            date+= bean + " ";
-        }
-
-        System.out.println(date);
-
-
-        System.out.println(context.getEnvironment().getProperty("spring.application.name"));
-
+        System.err.println("[Servicii] " + String.join(", ",
+                context.getBeanNamesForAnnotation(Service.class)));
         view.start();
+//        System.out.println("==============");
+//        System.out.println(context.getEnvironment().getProperty("spring.application.name"));
+//        System.out.println(context.getId());
+//        System.out.println(Arrays.toString(context.getBeanNamesForAnnotation(Repository.class)));
+//        System.out.println(context.getBeanNamesForAnnotation(Service.class));       //[Ljava.lang.String;@65xxxx - adresa array-ului de Stringuri
+//
+//        String output = "[Servicii] ";
+//
+//        for (String bean : context.getBeanNamesForAnnotation(Service.class)){
+//            output+= bean + " ";
+//        }
+//
+//        System.out.println(output);
+//
+////        String[] beans = context.getBeanDefinitionNames();        //printeaza toate binurile
+////
+//
+//        String date = "[Date] ";
+//        for (String bean: context.getBeanNamesForAnnotation(Repository.class)){
+//            date+= bean + " ";
+//        }
+//
+//        System.out.println(date);
+//
+//
+//        System.out.println(context.getEnvironment().getProperty("spring.application.name"));
+//
+//        view.start();
     }
 }

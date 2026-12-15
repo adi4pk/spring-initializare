@@ -1,6 +1,7 @@
 package cafeneaspring.comenzi.model;
 
 import cafeneaspring.produse.model.Produs;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.List;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 public class Comanda {
 

@@ -7,6 +7,7 @@ import app.produse.repository.ProdusRepositorySingleton;
 import java.util.List;
 import java.util.Optional;
 
+
 public class ProdusServiceImpl implements ProdusService {
 
     private final ProdusRepository produsRepository;
