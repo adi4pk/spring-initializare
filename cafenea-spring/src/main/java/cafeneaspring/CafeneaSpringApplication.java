@@ -50,7 +50,7 @@ public class CafeneaSpringApplication implements CommandLineRunner {
 //
 //        System.out.println(output);
 //
-////        String[] beans = context.getBeanDefinitionNames();        //printeaza toate binurile
+////        String[] beans = context.getBeanDefinitionNames();        //printeaza toate beanurile
 ////
 //
 //        String date = "[Date] ";
